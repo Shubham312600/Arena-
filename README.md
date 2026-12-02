@@ -20,7 +20,14 @@ A native Kotlin & Jetpack Compose Android companion app for **[https://arena.ai/
 - **Typography**: Locally bundled *Space Grotesk*, *Plus Jakarta Sans*, and *JetBrains Mono*
 - **Testing**: JUnit 4 + Robolectric JVM tests
 
-## Building & Running
+## Download APK from Releases
+
+Pushing this repository to GitHub automatically triggers the **Build & Release Arena AI APK** workflow (`.github/workflows/release-apk.yml`), which builds a signed `.apk` and publishes it under the repository's **Releases** tab (`Arena-AI-v1.0.<run>.apk`).
+
+- You can also trigger a fresh build anytime from **Actions → Build & Release Arena AI APK → Run workflow**.
+- *(Optional)* To sign all future releases with the same persistent upload keystore (so updates install over previous APKs without uninstalling), add `KEYSTORE_BASE64`, `STORE_PASSWORD`, and `KEY_PASSWORD` in **Settings → Secrets and variables → Actions**.
+
+## Building & Running Locally
 
 1. Open the project in **Android Studio** (or build from CLI).
 2. Build the debug APK:
