@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Arena AI</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">LIVE AI MODEL ARENA</string>
+    <string name="splash_loading_status">Connecting to arena.ai…</string>
+    <string name="cd_arena_logo">Arena AI emblem</string>
+
+    <!-- Navigation & Browser Controls -->
+    <string name="nav_arena">Arena</string>
+    <string name="nav_leaderboard">Ranks</string>
+    <string name="nav_prompts">Prompts</string>
+    <string name="nav_tools">Tools</string>
+    <string name="cd_nav_back">Navigate back</string>
+    <string name="cd_nav_forward">Navigate forward</string>
+    <string name="cd_nav_reload">Reload page</string>
+    <string name="cd_nav_stop">Stop loading</string>
+    <string name="cd_nav_tools">Open browser tools</string>
+    <string name="cd_close">Close</string>
+
+    <!-- Offline & Error State -->
+    <string name="offline_title">Connection Interrupted</string>
+    <string name="offline_subtitle">We couldn\'t reach arena.ai right now. Check your mobile data or Wi-Fi and try again.</string>
+    <string name="offline_retry_button">Retry Connection</string>
+    <string name="offline_open_prompts">Draft Saved Prompts</string>
+    <string name="offline_auto_reconnect_hint">Auto-reconnecting when network returns</string>
+    <string name="error_generic_page">Unable to load page (%1$s)</string>
+
+    <!-- Prompt Snippets Drawer -->
+    <string name="prompts_sheet_title">Prompt Snippets</string>
+    <string name="prompts_sheet_subtitle">One-tap insert into Arena AI or copy to clipboard</string>
+    <string name="prompts_search_placeholder">Search prompts or tags…</string>
+    <string name="prompts_new_button">New</string>
+    <string name="prompts_category_all">All</string>
+    <string name="prompts_action_insert">Insert</string>
+    <string name="prompts_action_copy">Copy</string>
+    <string name="prompts_empty_title">No matching prompts</string>
+    <string name="prompts_empty_subtitle">Tap New to create a reusable prompt template for your model comparisons.</string>
+    <string name="prompts_dialog_new_title">New Prompt Snippet</string>
+    <string name="prompts_dialog_edit_title">Edit Prompt Snippet</string>
+    <string name="prompts_field_title">Title</string>
+    <string name="prompts_field_title_placeholder">e.g. Code Review Benchmark</string>
+    <string name="prompts_field_category">Category</string>
+    <string name="prompts_field_content">Prompt Text</string>
+    <string name="prompts_field_content_placeholder">Enter the prompt you want to test across AI models…</string>
+    <string name="prompts_save">Save Snippet</string>
+    <string name="prompts_cancel">Cancel</string>
+    <string name="cd_pin_prompt">Toggle pin</string>
+    <string name="cd_edit_prompt">Edit prompt</string>
+    <string name="cd_delete_prompt">Delete prompt</string>
+    <string name="cd_clear_search">Clear search</string>
+
+    <!-- Browser Tools Sheet -->
+    <string name="tools_sheet_title">Arena Controls</string>
+    <string name="tools_keep_awake_title">Keep Screen Awake</string>
+    <string name="tools_keep_awake_desc">Prevent display sleep during long model generations</string>
+    <string name="tools_desktop_mode_title">Desktop Layout</string>
+    <string name="tools_desktop_mode_desc">Request full desktop viewport for side-by-side battles</string>
+    <string name="tools_action_share">Share Page</string>
+    <string name="tools_action_copy_url">Copy Link</string>
+    <string name="tools_action_open_browser">Open External</string>
+    <string name="tools_action_clear_cache">Clear Cache</string>
+    <string name="tools_awake_badge">AWAKE</string>
+
+    <!-- Feedback Snackbars -->
+    <string name="msg_prompt_copied">Prompt copied to clipboard</string>
+    <string name="msg_prompt_inserted">Inserted into Arena &amp; copied to clipboard</string>
+    <string name="msg_prompt_saved">Prompt snippet saved</string>
+    <string name="msg_prompt_deleted">Prompt snippet removed</string>
+    <string name="msg_url_copied">Page link copied</string>
+    <string name="msg_cache_cleared">Web cache cleared and reloading</string>
+    <string name="msg_awake_enabled">Screen will stay awake during sessions</string>
+    <string name="msg_awake_disabled">Default screen timeout restored</string>
+    <string name="msg_no_browser_found">No external browser app available</string>
+    <string name="share_chooser_title">Share Arena AI link</string>
+</resources>

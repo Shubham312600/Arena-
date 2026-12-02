@@ -1,0 +1,6 @@
+{
+  "name": "Arena AI",
+  "description": "Mobile companion app for arena.ai with native navigation, multimodal file uploads, offline recovery, saved prompt snippets, and screen-awake controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
