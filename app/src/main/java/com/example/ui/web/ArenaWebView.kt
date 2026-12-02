@@ -200,7 +200,6 @@ fun ArenaWebView(
                 settings.apply {
                     javaScriptEnabled = true
                     domStorageEnabled = true
-                    databaseEnabled = true
                     loadsImagesAutomatically = true
                     mediaPlaybackRequiresUserGesture = false
                     useWideViewPort = true

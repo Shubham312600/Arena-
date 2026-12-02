@@ -21,6 +21,61 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
+      - name: Restore binary icon and font assets if missing from git
+        run: |
+          mkdir -p app/src/main/res/drawable app/src/main/res/font
+
+          if ! command -v convert >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick >/dev/null
+          fi
+
+          # Restore Arena AI logo drawable from tracked base64 asset if binary PNG was omitted by export
+          if [ ! -f app/src/main/res/drawable/arena_ai_logo.png ]; then
+            tr -d '\r\n' < .github/assets/arena_ai_logo.jpg.b64 | base64 --decode > /tmp/arena_ai_logo.jpg
+            convert /tmp/arena_ai_logo.jpg -resize 512x512 "PNG32:app/src/main/res/drawable/arena_ai_logo.png"
+            rm -f /tmp/arena_ai_logo.jpg
+          fi
+
+          # Ensure all non-adaptive mipmap PNGs exist and remove any stale template .webp icons
+          SRC="app/src/main/res/drawable/arena_ai_logo.png"
+          BASE="app/src/main/res"
+          for spec in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            dir="$BASE/mipmap-${spec%:*}"
+            size="${spec#*:}"
+            mkdir -p "$dir"
+            if [ ! -f "$dir/ic_launcher.png" ]; then
+              convert "$SRC" -resize "${size}x${size}!" "PNG32:$dir/ic_launcher.png"
+            fi
+            rm -f "$dir/ic_launcher.webp"
+            if [ ! -f "$dir/ic_launcher_round.png" ]; then
+              radius=$((size / 2))
+              convert "$SRC" -resize "${size}x${size}!" \
+                \( -size "${size}x${size}" xc:none -fill white \
+                   -draw "circle $radius,$radius $radius,0" \) \
+                -alpha set -compose DstIn -composite "PNG32:$dir/ic_launcher_round.png"
+            fi
+            rm -f "$dir/ic_launcher_round.webp"
+          done
+
+          # Restore bundled Google Fonts if binary .ttf files were omitted by export
+          if [ ! -f app/src/main/res/font/space_grotesk.ttf ]; then
+            curl -fsSL --retry 3 --retry-delay 2 \
+              "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj7oUXskPMU.ttf" \
+              -o app/src/main/res/font/space_grotesk.ttf
+          fi
+          if [ ! -f app/src/main/res/font/plus_jakarta_sans.ttf ]; then
+            curl -fsSL --retry 3 --retry-delay 2 \
+              "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_qU79TR_Q.ttf" \
+              -o app/src/main/res/font/plus_jakarta_sans.ttf
+          fi
+          if [ ! -f app/src/main/res/font/jetbrains_mono.ttf ]; then
+            curl -fsSL --retry 3 --retry-delay 2 \
+              "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKxTOlOQ.ttf" \
+              -o app/src/main/res/font/jetbrains_mono.ttf
+          fi
+
+          ls -lh app/src/main/res/drawable/arena_ai_logo.png app/src/main/res/font/*.ttf
+
       - name: Set up JDK 21
         uses: actions/setup-java@v5
         with:
